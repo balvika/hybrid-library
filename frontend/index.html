@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гибридная библиотека</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1> Гибридная система управления библиотекой</h1>
+  </header>
+
+  <nav>
+    <button id="tab-physical">Физические книги</button>
+    <button id="tab-digital">Цифровые ресурсы</button>
+    <button id="tab-report">Отчёт</button>
+  </nav>
+
+  <main>
+    <!-- Вкладка: Физические книги -->
+    <section id="section-physical" class="tab-content active">
+      <h2>Физические книги</h2>
+      <button id="btn-load-physical">Загрузить список</button>
+      <div id="physical-list"></div>
+
+      <h3>Выдать книгу</h3>
+      <label>Инв. номер: <input id="input-inv" value="LIB-2024-001"></label><br>
+      <label>Чит. билет: <input id="input-card" value="R-12345"></label><br>
+      <button id="btn-issue">Выдать</button>
+      <div id="issue-result"></div>
+    </section>
+
+    <!-- Вкладка: Цифровые ресурсы -->
+    <section id="section-digital" class="tab-content">
+      <h2>Цифровые ресурсы</h2>
+      <button id="btn-load-digital">Загрузить список</button>
+      <div id="digital-list"></div>
+    </section>
+
+    <!-- Вкладка: Отчёт -->
+    <section id="section-report" class="tab-content">
+      <h2>Просроченные выдачи</h2>
+      <p>Данные обновляются в реальном времени из легаси-системы.</p>
+      <iframe 
+        src="http://localhost/hybrid-library/php/report.php" 
+        width="100%" 
+        height="400" 
+        style="border:1px solid #ccc; border-radius:4px;"
+        title="Отчёт о просроченных выдачах"
+      ></iframe>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
